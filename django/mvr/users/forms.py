@@ -51,7 +51,7 @@ class RegisterForm(UserCreationForm):
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         widget=forms.TextInput(attrs={
-            'class': 'form-control form-signin',
+            'class': 'form-control form-signin form-control-sm fs-6 mb-2',
             'placeholder': 'Username'
         })
     )
@@ -59,9 +59,9 @@ class LoginForm(AuthenticationForm):
     # Override the password field with PasswordEye
     password = PasswordEye(
         widget=PasswordEyeWidget(attrs={
-            'class': 'form-control form-signin',
+            'class': 'form-control form-signin form-control-sm fs-6',
             'placeholder': 'Password'
-        })
+        }, independent=True)
     )
 
     def __init__(self, *args, **kwargs):

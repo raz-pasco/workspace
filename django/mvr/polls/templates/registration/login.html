@@ -20,37 +20,47 @@
                 <p>Your account doesn't have access to this page. To proceed,
                 please <a href="{% url 'login' %}">login</a> with an account that has access.</p>
             {% else %}
-                <!--<p>Please login to see this page.</p>-->
-                <div class="center">
-<!--                    <form method="post" class="card" novalidate>-->
-                    <form method="post" class="card form-signin" novalidate>
+                <div class="center" bg-color="fff">
+                    <form method="post" class="card form-signin  bg-dark text-light" novalidate>
                         {% csrf_token %}
-                        <h2 class="text-center">Log in to your account</h2>
-                        <p class="text-center">
+                        <h3 class="text-center">Log in to your account</h3>
+                        <p class="row justify-content-center">
                         <table>
                             <tr>
-                                {% bootstrap_form form layout='inline' %}
+                                <div class="row col-12 col-sm-8 col-md-6 col-lg-4">
+                                    {% bootstrap_form form layout='inline' %}
+                                </div>
                             </tr>
+                        </p>
+                        <p>
                             <tr>
-                                {% bootstrap_button "Login" button_type="submit" button_class="btn-primary" %}
+                                <td class="text-center" colspan="2">
+                                    {% bootstrap_button "Login" button_type="submit" button_class="btn-primary" %}
+                                </td>
                             </tr>
                         </table>
                         </p>
                     </form>
-        {% endif %}
+                    
+            {% endif %}
         {% else %}
                 <div class="center">
-<!--                    <form method="post" class="card" novalidate>-->
-                    <form method="post" class="card form-signin" novalidate>
+                    <form method="post" class="card form-signin  bg-dark text-light" novalidate>
                         {% csrf_token %}
-                        <h2 class="text-center">Log in to your account</h2>
-                        <p class="text-center">
+                        <h3 class="text-center">Log in to your account</h3>
+                        <p class="row justify-content-center">
                         <table>
                             <tr>
-                                {% bootstrap_form form layout='inline' %}
+                                <div class="row col-12 col-sm-8 col-md-6 col-lg-4">
+                                    {% bootstrap_form form layout='inline' %}
+                                </div>
                             </tr>
+                        </p>
+                        <p>
                             <tr>
-                                {% bootstrap_button "Login" button_type="submit" button_class="btn-primary" %}
+                                <td class="text-center" colspan="2">
+                                    {% bootstrap_button "Login" button_type="submit" button_class="btn-primary" %}
+                                </td>
                             </tr>
                         </table>
                         </p>

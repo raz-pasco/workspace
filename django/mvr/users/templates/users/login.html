@@ -19,24 +19,28 @@
           </form>
         </div>
 
-  <div class="center">
-	  <form method="post" class="card" novalidate>
-	  	{% csrf_token %}
-	    <h2 class="text-center">Log in to your account 123</h2>
+  <div class="row justify-content-center">
+  <!-- <div class="center"> -->
+	<div class="col-12 col-sm-8 col-md-6 col-lg-4">
+		<form method="post" class="card" novalidate>
+			{% csrf_token %}
+			<h2 class="text-center">Log in to your 999 account</h2>
 
-		{% for field in form %}
-	    		{{ field.label_tag }}
-	        	{{ field }}
-	        	{% if field.errors %}
-	        		<small>{{ field.errors|striptags }}</small>
-	        	{% endif %}
-		{% endfor %}
+			{% for field in form %}
+					{{ field.label_tag }}
+					{{ field }}
+					{% if field.errors %}
+						<small>{{ field.errors|striptags }}</small>
+					{% endif %}
+			{% endfor %}
 
-		<input type="submit" value="Login-users" class="btn btn-primary">
-		<hr>
-		<p class="text-center">Forgot your password <a href="#">Reset Password</a></p>
-		<p class="text-center">Don't have a account? <a href="{%url 'register'%}">Join Now</a></p>
-	</form>
+			<input type="submit" value="Login-users" class="btn btn-primary">
+			<hr>
+			<p class="text-center">Forgot your password <a href="#">Reset Password</a></p>
+			<p class="text-center">Don't have a account? <a href="{%url 'register'%}">Join Now</a></p>
+		</form>
+	</div>
+  </div>
 </div>
 
 {%endblock content%}
