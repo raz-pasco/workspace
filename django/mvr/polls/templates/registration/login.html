@@ -40,6 +40,11 @@
                             </tr>
                         </table>
                         </p>
+                        {% for field in form %}
+                            {% if field.errors %}
+                                <small class="error">{{ field.errors|striptags  }}</small>
+                            {% endif %}
+                        {% endfor %}
                     </form>
                     
             {% endif %}

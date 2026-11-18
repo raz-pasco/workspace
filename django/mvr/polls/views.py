@@ -4,6 +4,10 @@ Created on Sun Nov  1 13:17:03 2025
 
 @author: Pasco
 """
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
+from .serializers import QuestionSerializer
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django import forms
 from num2words import num2words
@@ -19,6 +23,14 @@ from django.views import generic
 from .models import Choice, Question
 
 # Create your views here.
+# using Django Rest Framework Serializer
+class QuestionListAPI(generics.ListAPIView):
+    queryset = Question.objects.filter(
+        pub_date__lte=timezone.now()
+    ).order_by('-pub_date')
+    serializer_class = QuestionSerializer
+    permission_classes = [IsAuthenticated]
+
 #from django_password_eye.fields import PasswordEye
 
 class IndexView(LoginRequiredMixin, generic.ListView):

@@ -10,7 +10,7 @@ class RegisterForm(UserCreationForm):
         label="User name", # Custom label
         widget=forms.TextInput(attrs={
             # 'class': 'form-control',
-            'class': 'form-signin',
+            'class': 'form-control form-signin form-control-sm fs-6 mb-2',
             'placeholder': 'Username'
         })
     )
@@ -18,8 +18,8 @@ class RegisterForm(UserCreationForm):
     email = forms.EmailField(
         label="Your Email Address", # Custom label
         widget=forms.EmailInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'you@example.com',
+                'class': 'form-control form-signin form-control-sm fs-6 mb-2',
+                'placeholder': 'e-mail_address@example.com',
                 'autocomplete': 'off'
         })
     )
@@ -28,7 +28,7 @@ class RegisterForm(UserCreationForm):
     password1 = PasswordEye(
         label="Password", # Custom label
         widget=PasswordEyeWidget(attrs={
-            'class': 'form-control',
+            'class': 'form-control form-signin form-control-sm fs-6 mb-1',
             'placeholder': 'Password'
         })
     )
@@ -37,7 +37,7 @@ class RegisterForm(UserCreationForm):
     password2 = PasswordEye(
         label="Confirm password", # Custom label
         widget=PasswordEyeWidget(attrs={
-            'class': 'form-control',
+            'class': 'form-control form-signin form-control-sm fs-6',
             'placeholder': 'Confirm'
         })
     )
