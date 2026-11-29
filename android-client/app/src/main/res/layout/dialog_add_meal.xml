@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/dialogMealType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Meal type"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/dialogMealTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Time: 2026-11-21T08:30:00Z"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/dialogChoosePhoto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose photo"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/dialogPhotoName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="No photo selected" />
+</LinearLayout>

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>My meals</h1>
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary" href="{% url 'meals:create' %}">Add meal</a>
+    </div>
+  </div>
+
+  {% for meal in meals %}
+    <article class="mb-4">
+      <h2 class="h5">{{ meal.meal_type }}</h2>
+      <p class="fs-6 text-light">{{ meal.eaten_at }}</p>
+      {% if meal.photo %}
+        <img class="img-fluid" src="{{ meal.photo.url }}" alt="Photo of {{ meal.meal_type }}">
+        <form method="post" action="{% url 'meals:upload' %}" class="d-flex gap-2">
+          {% csrf_token %}
+          <input
+            type="hidden"
+            name="meal_id"
+            value="{{ meal.pk }}"
+          >
+          <button class="btn btn-primary" type="submit">Analyse meal</button>
+        </form>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p>No meals recorded yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -38,6 +38,11 @@ ALLOWED_HOSTS = ['*']
 # Application definition
 
 INSTALLED_APPS = [
+    'accounts',
+    'biometrics',
+    'longevity',
+    'meals',
+    'nutrition',
     'rest_framework',
     'django_bootstrap5',
     'django_password_eye',
@@ -60,6 +65,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Expire sessions 15 minutes after the most recent request.
+SESSION_COOKIE_AGE = 15 * 60
+SESSION_SAVE_EVERY_REQUEST = True
 
 ROOT_URLCONF = 'mvrsite.urls'
 
@@ -85,6 +94,7 @@ WSGI_APPLICATION = 'mvrsite.wsgi.application'
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
     ),
 }
 
@@ -140,6 +150,13 @@ USE_I18N = True
 
 USE_TZ = True
 
+MOONDREAM_API_KEY = os.environ.get("MOONDREAM_API_KEY", "")
+MOONDREAM_PROVIDER = os.environ.get("MOONDREAM_PROVIDER", "local")
+MOONDREAM_LOCAL_MODEL = os.environ.get(
+    "MOONDREAM_LOCAL_MODEL",
+    "moondream3.1-9B-A2B",
+)
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
@@ -150,12 +167,16 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+AUTH_USER_MODEL = 'accounts.User'
 # Redirect to home URL after login (Default redirect to /accouts/profile)
 
 LOGIN_REDIRECT_URL = '/'

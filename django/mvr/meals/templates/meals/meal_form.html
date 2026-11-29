@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<div class="container py-4">
+  <h1>Add a meal</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button "Save meal" button_type="submit" button_class="btn-primary" %}
+  </form>
+</div>
+{% endblock %}
