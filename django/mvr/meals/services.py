@@ -10,6 +10,8 @@ import binascii
 import json
 from functools import lru_cache
 from io import BytesIO
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from PIL import Image
 from django.conf import settings
@@ -19,6 +21,10 @@ from nutrition.models import Food as Nutrition
 
 @lru_cache(maxsize=1)
 def _get_moondream_model():
+    api_key = getattr(settings, "MOONDREAM_API_KEY", "")
+    if not api_key:
+        raise RuntimeError("MOONDREAM_API_KEY is not configured.")
+
     try:
         import moondream as md
     except ImportError as exc:
@@ -26,18 +32,46 @@ def _get_moondream_model():
             "The moondream package is not installed."
         ) from exc
 
-    if getattr(settings, "MOONDREAM_PROVIDER", "local") == "cloud":
-        api_key = getattr(settings, "MOONDREAM_API_KEY", "")
-        if not api_key:
-            raise RuntimeError("MOONDREAM_API_KEY is not configured.")
-        return md.vl(api_key=api_key)
+    return md.vl(api_key=api_key)
 
-    model_name = getattr(
+
+def _ollama_generate(prompt, image_base64=None):
+    payload = {
+        "model": getattr(settings, "MOONDREAM_LOCAL_MODEL", "moondream"),
+        "prompt": prompt,
+        "stream": False,
+    }
+    if image_base64 is not None:
+        payload["images"] = [image_base64]
+
+    base_url = getattr(
         settings,
-        "MOONDREAM_LOCAL_MODEL",
-        "moondream3.1-9B-A2B",
+        "OLLAMA_BASE_URL",
+        "http://localhost:11434",
+    ).rstrip("/")
+    request = Request(
+        f"{base_url}/api/generate",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
     )
-    return md.photon(model_name)
+
+    try:
+        with urlopen(request, timeout=120) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"Ollama request failed with HTTP {exc.code}: {body}"
+        ) from exc
+    except URLError as exc:
+        raise RuntimeError(f"Could not connect to Ollama: {exc.reason}") from exc
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("Ollama returned invalid JSON.") from exc
+
+    if not isinstance(result, dict) or not isinstance(result.get("response"), str):
+        raise RuntimeError("Ollama returned no response.")
+    return result["response"]
 
 
 def _decode_image(image_base64):
@@ -68,12 +102,14 @@ def identify_foods(image_base64):
     {"foods":[{"name":"food name","quantity":100}]}
     """
 
-    model = _get_moondream_model()
     image = _decode_image(image_base64)
-    result = model.query(image, prompt)
-    if "answer" not in result:
-        raise RuntimeError("Moondream returned no answer.")
-    answer = result["answer"]
+    if getattr(settings, "MOONDREAM_PROVIDER", "local") == "cloud":
+        result = _get_moondream_model().query(image, prompt)
+        if "answer" not in result:
+            raise RuntimeError("Moondream returned no answer.")
+        answer = result["answer"]
+    else:
+        answer = _ollama_generate(prompt, image_base64)
 
     detected = _extract_json_object(answer)
     if not isinstance(detected, dict) or not isinstance(detected.get("foods"), list):
@@ -130,18 +166,18 @@ def generate_recommendation(data):
     Donne 3 recommandations.
     """
 
-    model = _get_moondream_model()
-    result = model.chat([
-        {"role": "user", "content": prompt}
-    ])
+    if getattr(settings, "MOONDREAM_PROVIDER", "local") == "cloud":
+        result = _get_moondream_model().chat([
+            {"role": "user", "content": prompt}
+        ])
+        message = result.get("message")
+        if isinstance(message, dict) and isinstance(message.get("content"), str):
+            return message["content"]
+        if isinstance(result.get("answer"), str):
+            return result["answer"]
+        raise RuntimeError("Moondream returned no recommendation.")
 
-    message = result.get("message")
-    if isinstance(message, dict) and isinstance(message.get("content"), str):
-        return message["content"]
-    if isinstance(result.get("answer"), str):
-        return result["answer"]
-
-    raise RuntimeError("Moondream returned no recommendation.")
+    return _ollama_generate(prompt)
 
 # analysis pipeline
 def analyze_meal(image_base64):

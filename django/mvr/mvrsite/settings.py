@@ -154,8 +154,9 @@ MOONDREAM_API_KEY = os.environ.get("MOONDREAM_API_KEY", "")
 MOONDREAM_PROVIDER = os.environ.get("MOONDREAM_PROVIDER", "local")
 MOONDREAM_LOCAL_MODEL = os.environ.get(
     "MOONDREAM_LOCAL_MODEL",
-    "moondream3.1-9B-A2B",
+    "moondream",
 )
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 
 
 # Static files (CSS, JavaScript, Images)
